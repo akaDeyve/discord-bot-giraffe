@@ -1,0 +1,53 @@
+body {
+  font: 14px system-ui, sans-serif;
+  max-width: 900px;
+  margin: 2em auto;
+  padding: 0 1em;
+  background: #111;
+  color: #eee;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+}
+
+h2 {
+  color: #f4b942;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5em;
+}
+
+th, td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+select, textarea, button {
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px;
+  background: #222;
+  color: #eee;
+  border: 1px solid #444;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Web Components sind standardmäßig "inline" – so verhalten sie sich wie ein <div> */
+bot-status, bot-activity, bot-birthdays, bot-send-message {
+  display: block;
+}

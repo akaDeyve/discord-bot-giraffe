@@ -1,0 +1,12 @@
+{
+  "name": "giraffe-discord-bot",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --no-warnings index.js" },
+  "dependencies": {
+    "@openrouter/sdk": "^1.5.144",
+    "discord.js": "^14"
+  }
+}

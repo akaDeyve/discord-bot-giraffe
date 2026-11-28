@@ -1,0 +1,19 @@
+services:
+  app:
+    # Node 24 (LTS) – der Bot braucht mindestens Node 22.13 für die eingebaute SQLite-Datenbank
+    image: node:24
+    container_name: giraffe-discord-bot
+    working_dir: /var/www/html
+    init: true
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html              # Projektordner (giraffe.db bleibt dadurch erhalten)
+      - /var/www/html/node_modules   # node_modules nur im Container, nicht vom PC
+    env_file:
+      - .env
+    environment:
+      DASH_PORT: 3000                # Dashboard-Port im Container fest auf 3000
+    ports:
+      - "8081:3000"                  # Dashboard im Browser: http://localhost:8081
+    # "exec" sorgt dafür, dass der Bot beim Stoppen die laufende Voice-Zeit noch speichert
+    command: sh -c "npm install && exec npm start"
