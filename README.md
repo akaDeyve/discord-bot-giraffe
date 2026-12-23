@@ -1,70 +1,54 @@
-# 🦒 Giraffe Discord Bot
+<p align="center">
+  <img src="public/logo.svg" width="120" alt="Giraffe logo">
+</p>
 
-Ein kleiner Discord-Bot mit KI (OpenRouter), Umfragen, Geburtstagen, Statistiken und Web-Dashboard.
+<h1 align="center">Giraffe Discord Bot</h1>
 
-## Starten
+## Tech stack
 
+![Node.js 22.13+](https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&logoColor=white)
+![discord.js 14](https://img.shields.io/badge/discord.js-14-5865F2?logo=discord&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-SDK-6467F2)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+## Version
+
+**0.1.0**
+
+## Description
+
+A small Discord bot for AI answers (`/ai`, `/websearch`), polls (`/poll`) and birthdays
+(`/birthday`). It gives new members a role and counts messages and voice time per channel,
+without user IDs. A web dashboard shows status, activity and birthdays and sends messages.
+
+Start: copy `.env.example` to `.env`, fill it in, then run `npm install` and `npm start`
+(or `docker compose up -d`).
+
+> **Warning:** set your own `DASH_USER` and `DASH_PASS`. The dashboard uses Basic Auth over
+> plain HTTP, so keep it on localhost or behind a TLS reverse proxy.
+
+License: [MIT](LICENSE)
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshot.png" width="640" alt="Giraffe web dashboard with status, statistics and birthdays">
+  <br><sub>Web dashboard with demo data</sub>
+</p>
+
+## Code structure
+
+```mermaid
+flowchart LR
+    index["index.js<br/>entry point"] --> commands["commands/<br/>ai · websearch · poll · birthday · ping"]
+    index --> features["features/<br/>activity · autorole · birthdays"]
+    index --> dashboard["dashboard.js<br/>web server + JSON API"]
+    commands --> ai["ai.js<br/>OpenRouter"]
+    commands --> db[("database.js<br/>SQLite")]
+    features --> db
+    dashboard --> db
+    dashboard --> public["public/<br/>dashboard page"]
 ```
-npm install
-copy .env.example .env     (Mac/Linux: cp .env.example .env)
-```
-Dann `.env` ausfüllen (mindestens `DISCORD_TOKEN` und `OPENROUTER_API_KEY`) und:
-```
-npm start
-```
 
-**Voraussetzungen**
-- Node.js **22.13 oder neuer**
-- Im [Discord Developer Portal](https://discord.com/developers/applications) unter *Bot* den **Server Members Intent** einschalten
-- Die Rolle des Bots muss in der Rollenliste **über** den Rollen stehen, die er vergeben soll
-
-## Wo finde ich was?
-
-```
-index.js              Startpunkt: verbindet alles und startet den Bot
-config.js             Liest die Einstellungen aus der .env
-database.js           Alle Datenbank-Funktionen (SQLite)
-ai.js                 Fragt die KI über OpenRouter
-
-commands/             Ein Slash-Command pro Datei
-  ai.js               /ai <prompt>
-  websearch.js        /websearch <question>
-  poll.js             /poll <question> <options> [multiselect]
-  birthday.js         /birthday set | show | delete
-  ping.js             /ping
-
-features/             Läuft im Hintergrund
-  activity.js         Zählt Nachrichten + Voice-Zeit pro Kanal (anonym)
-  autorole.js         Rolle für neue Mitglieder
-  birthdays.js        Täglicher Geburtstags-Check um 12:00
-
-dashboard.js          Webserver fürs Dashboard (JSON-API)
-public/               Die Dashboard-Webseite
-  index.html          Die Seite selbst
-  components.js       Web Components: <bot-status>, <bot-activity>, ...
-  style.css           Aussehen
-  logo.svg            Das Giraffen-Logo
-```
-
-## Einen neuen Command hinzufügen
-
-1. Kopiere `commands/ping.js` zu z.B. `commands/hello.js` und ändere Name + Antwort.
-2. In `index.js` oben importieren: `import * as helloCommand from './commands/hello.js';`
-3. In die Liste `commands` aufnehmen.
-4. Bot neu starten.
-
-## Dashboard
-
-Öffne `http://localhost:3000` und melde dich an:
-
-- Benutzer: `giraffe`
-- Passwort: `2490`
-
-Ändern kannst du beides in der `.env` mit `DASH_USER` und `DASH_PASS`.
-
-## Mit Docker starten
-
-```
-docker compose up -d
-```
-Das Dashboard ist dann unter `http://localhost:8081` erreichbar. Logs ansehen: `docker compose logs -f`
+`config.js` reads the settings from `.env`.
